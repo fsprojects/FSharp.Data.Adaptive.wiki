@@ -64,7 +64,7 @@ Here's a basic overview what the API looks like:
 val transact : (unit -> 'a) -> 'a
 
 type cval<'a> =
-    interface aref<'a>
+    interface aval<'a>
     val Value with get, set
 
 module AVal =
@@ -81,7 +81,7 @@ Basically all the functionality can be implemented using these combinators, but 
 So let's revisit the little example from above:
 
 ```fsharp
-let incremental (a : aref<int>) (b : aref<int>) =
+let incremental (a : aval<int>) (b : aval<int>) =
     a |> AVal.bind (fun a ->
         if a < 10 then AVal.constant a
         else b |> AVal.map (fun b -> a * b)
