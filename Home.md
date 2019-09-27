@@ -52,27 +52,27 @@ Since the changes from **1** need to be passed through **2** (the application lo
 Our main goal (as rendering engine developers) was to create a rendering system that accepts changeable values everywhere, such that application programmers don't have to care about when to update which parts of the rendering, but to track everything automatically.
 
 
-## aref<'T> (AdaptiveReference)
+## aval<'T> (AdaptiveValue)
 
-I could go into details how the system works internally, but there will be other blog-posts covering this in detail. 
+I could go into details how the system works internally, but there will be other posts/pages covering this in detail. 
 
-From a high level perspective aref is just a container for a value that may change over time. We also provide combinators to create computationally dependent arefs from existing ones (typical things like map/bind/etc.)
+From a high level perspective aval is just a container for a value that may change over time. We also provide combinators to create computationally dependent avals from existing ones (typical things like map/bind/etc.)
 
 Here's a basic overview what the API looks like:
 
 ```fsharp
 val transact : (unit -> 'a) -> 'a
 
-type cref<'a> =
+type cval<'a> =
     interface aref<'a>
     val Value with get, set
 
-module ARef =
-    val init      : 'a -> cref<'a>
-    val constant  : 'a -> aref<'a>
-    val map       : ('a -> 'b) -> aref<'a> -> aref<'b>
-    val bind      : ('a -> aref<'b>) -> aref<'a> -> aref<'b>
-    val force     : aref<'a> -> 'a
+module AVal =
+    val init      : 'a -> cval<'a>
+    val constant  : 'a -> aval<'a>
+    val map       : ('a -> 'b) -> aval<'a> -> aval<'b>
+    val bind      : ('a -> aval<'b>) -> aval<'a> -> avql<'b>
+    val force     : aval<'a> -> 'a
     // lots more
 ```
 
@@ -82,20 +82,20 @@ So let's revisit the little example from above:
 
 ```fsharp
 let incremental (a : aref<int>) (b : aref<int>) =
-    a |> ARef.bind (fun a ->
-        if a < 10 then ARef.constant a
-        else b |> ARef.map (fun b -> a * b)
+    a |> AVal.bind (fun a ->
+        if a < 10 then AVal.constant a
+        else b |> AVal.map (fun b -> a * b)
     )
 let run() =
     printfn "a <- 1"
-    let a = ARef.init 1
+    let a = AVal.init 1
     printfn "b <- 2"
-    let b = ARef.init 2
+    let b = AVal.init 2
     let res = incremental a b
-    printfn "res: %d" (ARef.force res)
+    printfn "res: %d" (AVal.force res)
     printfn "a <- 100"
     transact (fun () -> a.Value <- 100)
-    printfn "res: %d" (ARef.force res)
+    printfn "res: %d" (AVal.force res)
     
 // run() prints
 //   a <- 1
@@ -106,4 +106,4 @@ let run() =
     
 ```
 
-As you see our naive translation with aref works just as we expected.
+As you see our naive translation with aval works just as we expected.
