@@ -1,5 +1,3 @@
-# Using Aardvark's Incremental System
-
 
 ## Motivation / The Problem
 
