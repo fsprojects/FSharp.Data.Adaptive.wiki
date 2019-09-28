@@ -47,7 +47,7 @@ Consider a typical application. It almost always consists of these three parts:
 2. Then there is some kind of logic turning these model-values into a SceneGraph/UI/Text/Binary/Assembler/etc.
 3. There is some logic presenting this representation to the user (Renderer/Browser/etc.)
 
-Since the changes from **1** need to be passed through **2** (the view logic) such that **3** can interpret the results we decided that we need simple combinators that application programmers can successfully use without needing a PHD in reactive programming.
+Since the changes from **1** need to be passed through **2** (the view logic) such that **3** can interpret the results. We decided that we need simple combinators that application programmers can successfully use without needing a PHD in reactive programming.
 
 Our main goal (as rendering engine developers) was to create a rendering system that accepts changeable values everywhere, such that application programmers don't have to care about when to update which parts of the rendering, but to track everything automatically.
 
