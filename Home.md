@@ -12,7 +12,7 @@ let nonReactive (a : int) (b : int) =
 let reactive (a : IObservable<int>) (b : IObservable<int>) =
     a.SelectMany(fun a ->
         if a < 10 then 
-            Observable.Never().StartWith(a)
+            Observable.Never().StartWith(10)
         else
             b.Select(fun b -> a * b)
     )
@@ -28,7 +28,7 @@ let run() =
     
 // run() prints
 //   a <- 1
-//   res: 1
+//   res: 10
 //   b <- 2
 //   a <- 100
     
@@ -83,7 +83,7 @@ So let's revisit the little example from above:
 ```fsharp
 let incremental (a : aval<int>) (b : aval<int>) =
     a |> AVal.bind (fun a ->
-        if a < 10 then AVal.constant a
+        if a < 10 then AVal.constant 10
         else b |> AVal.map (fun b -> a * b)
     )
 let run() =
@@ -100,10 +100,26 @@ let run() =
 // run() prints
 //   a <- 1
 //   b <- 2
-//   res: 1
+//   res: 10
 //   a <- 100
 //   res: 200
     
 ```
 
 As you see our naive translation with aval works just as we expected.
+
+The adaptive function can also be implemented using our ComputationExpression builders which essentially makes it look like the non-adaptive implementation:
+
+```fsharp
+let incremental (a : aval<int>) (b : aval<int>) =
+    aval {
+        let! va = a
+        if va < 10 then 
+            return 10
+        else
+            let! vb = b
+            return va * vb
+    }
+```
+
+
