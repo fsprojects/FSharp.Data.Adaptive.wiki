@@ -35,7 +35,7 @@ let run() =
 ```
 
 Not quite what we wanted. I could go into detail why this happens and what we can do about it, but that's not the important lesson here.
-Many Rx fans will point out, that this behaviour is totally intended and that there are actually ways to make this work the way I intended, but there are two important lessons to be learned here are:
+Rx fans will point out, that this behaviour is totally intended and that there are actually ways to make this work the way I intended, but there are two important lessons to be learned here are:
 * observables are not designed to represent changeable values, they intend to capture event streams, which can be inspected starting at a specific point in time. (e.g. you can't poll the latest value when no-one was subscribed)
 * naively translating non-reactive programs to reactive ones fails.
 
