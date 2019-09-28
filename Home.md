@@ -71,12 +71,12 @@ module AVal =
     val init      : 'a -> cval<'a>
     val constant  : 'a -> aval<'a>
     val map       : ('a -> 'b) -> aval<'a> -> aval<'b>
-    val bind      : ('a -> aval<'b>) -> aval<'a> -> avql<'b>
+    val bind      : ('a -> aval<'b>) -> aval<'a> -> aval<'b>
     val force     : aval<'a> -> 'a
     // lots more
 ```
 
-Basically all the functionality can be implemented using these combinators, but for efficiency reasons there are a lot more in the real implementation. The important part about our container-type is that it tracks dependencies via internally building a dependency-graph that is capable of tracking which values were affected by a certain change.
+Basically all the functionality can be implemented using these combinators, but for efficiency reasons there are a lot more in the real implementation. The important part about our container-type is that it tracks dependencies via internally building a dependency-graph that is capable of tracking which avals were affected by a certain change.
 
 So let's revisit the little example from above:
 
